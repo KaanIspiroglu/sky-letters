@@ -1,0 +1,248 @@
+:root {
+  --page: #e9e4da;
+  --page-ink: #3a3631;
+  --body: #22242c;
+  --body-hi: #2e313b;
+  --bezel: #121318;
+  --label: #8b8f9c;
+  --accent: #e2574c;
+  --btn: #3b3f4b;
+  --btn-a: #c8443a;
+  --panel: #f6f2ea;
+  --panel-line: #d8d1c4;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --page: #101114;
+    --page-ink: #c9c5bd;
+    --panel: #1a1c21;
+    --panel-line: #2c2f37;
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --page: #101114;
+  --page-ink: #c9c5bd;
+  --panel: #1a1c21;
+  --panel-line: #2c2f37;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--page);
+  color: var(--page-ink);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.page {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+}
+
+/* ---- the handheld ---- */
+
+.device {
+  background: linear-gradient(180deg, var(--body-hi), var(--body));
+  border-radius: 22px 22px 48px 22px;
+  padding: 18px 18px 26px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 18px 40px rgba(0, 0, 0, 0.25);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.bezel {
+  background: var(--bezel);
+  border-radius: 10px 10px 26px 10px;
+  padding: 10px 14px 16px;
+}
+
+.bezel-label {
+  font-family: 'Silkscreen', monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--label);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
+}
+
+.lcd {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 192 / 64;
+  image-rendering: pixelated;
+  border-radius: 3px;
+}
+
+.error {
+  color: #ff9c8f;
+  font-size: 14px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 26px;
+  padding: 0 6px;
+}
+
+.stick {
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #1a1c22 0 55%, #15161b 56%);
+  box-shadow: 0 2px 0 rgba(255, 255, 255, 0.05), inset 0 3px 8px rgba(0, 0, 0, 0.6);
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  cursor: grab;
+}
+
+.stick-knob {
+  width: 58%;
+  height: 58%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #5a5f6d, #3a3e49 70%);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  transition: transform 60ms ease-out;
+}
+
+.buttons {
+  display: flex;
+  gap: 16px;
+  transform: rotate(-22deg);
+  padding-right: 6px;
+}
+
+.btn {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: 0;
+  font-family: 'Silkscreen', monospace;
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.85);
+  background: var(--btn);
+  box-shadow: 0 5px 0 #1a1c22, 0 8px 14px rgba(0, 0, 0, 0.4);
+  touch-action: none;
+  cursor: pointer;
+  transition: transform 40ms, box-shadow 40ms;
+}
+
+.btn-a {
+  background: var(--btn-a);
+  box-shadow: 0 5px 0 #7d2721, 0 8px 14px rgba(0, 0, 0, 0.4);
+  margin-top: -26px;
+}
+
+.btn.is-down {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #1a1c22, 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.btn:focus-visible,
+.stick:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---- test panel ---- */
+
+.dev {
+  margin-top: 22px;
+  background: var(--panel);
+  border: 1px solid var(--panel-line);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+
+.dev summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.dev-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.dev label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.dev select,
+.dev button {
+  font: inherit;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--panel-line);
+  background: var(--page);
+  color: var(--page-ink);
+  cursor: pointer;
+}
+
+.dev .danger {
+  background: #c8443a;
+  border-color: #c8443a;
+  color: #fff;
+}
+
+.reset {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.keys {
+  margin: 12px 0 2px;
+  opacity: 0.7;
+  font-size: 13px;
+}
+
+@media (max-width: 420px) {
+  .page {
+    padding-top: 12px;
+  }
+  .device {
+    padding: 12px 12px 20px;
+  }
+  .stick {
+    width: 108px;
+    height: 108px;
+  }
+  .btn {
+    width: 54px;
+    height: 54px;
+  }
+}

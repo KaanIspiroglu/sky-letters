@@ -1,0 +1,7 @@
+build/
+.pio/
+*.sav
+*.ppm
+web/node_modules/
+web/dist/
+*.tsbuildinfo
